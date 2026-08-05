@@ -1,0 +1,48 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+
+
+button{
+    margin-right: 1rem;
+}
+
+.contenedor-botones 
+{
+   margin-top: 1rem;   
+
+}
+
+mat-form-field
+{
+    width: 100%;
+    max-width: 500px;
+    display:block !important;
+    margin-top: 1rem;
+}   
+
+.contenedor-botones{
+    margin-top: 1rem;
+}
+
+.indice-elementos
+{
+    margin-top: 2rem !important;   
+}
+
+.indice-elementos button   
+{
+    margin-left:  0.5rem !important;   
+}
+
+.errores {
+  color: #dc3545;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.errores li {
+  margin: 2px -20px;
+}

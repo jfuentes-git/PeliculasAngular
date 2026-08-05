@@ -1,0 +1,21 @@
+# Dependencias locales
+node_modules
+
+# Compilaciones anteriores
+dist
+
+# Repositorio Git
+**/.git
+
+# Configuración local del editor
+.vscode
+
+# Archivos temporales de Angular
+.angular
+
+# Pruebas y cobertura
+coverage
+
+# Archivos de entorno locales
+.env
+.env.*

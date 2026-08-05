@@ -1,0 +1,43 @@
+
+<form (ngSubmit)="GuardarCambios()" [formGroup]="formulario">
+
+<!-- <div style="display: flex; flex-direction: column; gap: 1rem;"> -->
+    <mat-form-field >
+        <mat-label>Nombre:</mat-label>
+        <input matInput [formControl]="formulario.controls.nombre" />
+        <mat-error>{{ObtenerErrorCampoNombre()}}</mat-error>
+    </mat-form-field>   
+
+    <mat-form-field >
+        <mat-label>Fecha Nacimiento:</mat-label>
+        <input matInput [matDatepicker] ="picker" [formControl]="formulario.controls.fechaNacimiento" />
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+
+        @if(formulario.get('fechaNacimiento')?.touched)
+        {
+        <mat-error>{{ObtenerErrorCampoFechaNacimiento()}}</mat-error>
+        }
+     
+        
+    </mat-form-field>   
+
+    <div>
+
+    <app-input-img [titulo]="titulo" 
+    [urlImagenActual]="modelo?.foto" 
+    (archivoSeleccionado)="archivoSeleccionado($event)">
+    </app-input-img>
+
+</div>
+
+<!-- </div> -->
+
+    <div class="contenedor-botones">
+           <button  type="submit" mat-flat-button 
+           [disabled]="formulario.invalid"
+           >Guardar Cambios</button>
+           <a mat-stroked-button class="secondary" routerLink="/actores/indice-actores">Cancelar</a>
+    </div>
+
+</form>

@@ -1,0 +1,11 @@
+@if(estaAutorizado())
+{
+    <ng-content select="[Autorizado]"></ng-content>
+    
+}
+@else
+{
+
+     <ng-content select="[noAutorizado]"></ng-content>
+     
+}

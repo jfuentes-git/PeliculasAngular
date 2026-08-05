@@ -1,0 +1,18 @@
+
+<form (ngSubmit)="GuardarCambios()" [formGroup]="formulario">
+
+<div style="display: flex; flex-direction: column; gap: 1rem;">
+    <mat-form-field >
+        <mat-label>Nombre:</mat-label>
+        <input matInput [formControl]="formulario.controls.nombre" />
+        <mat-error>{{ObtenerErrorCampoNombre()}}</mat-error>
+    </mat-form-field>   
+
+</div>
+
+    <div class="contenedor-botones">
+           <button  mat-flat-button  type="submit" [disabled]="formulario.invalid">Guardar Cambios</button>
+           <a mat-stroked-button class="secondary" routerLink="/generos/indice-generos">Cancelar</a>
+    </div>
+
+</form>

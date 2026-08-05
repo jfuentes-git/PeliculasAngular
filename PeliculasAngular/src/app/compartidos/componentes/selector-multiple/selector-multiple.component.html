@@ -1,0 +1,31 @@
+
+
+<div class="div-botones">
+      <button type="button" (click)="SeleccionarTodo()" mat-flat-button class="primary">>></button>
+      <button type="button" (click)="DesSeleccionarTodo()" mat-flat-button class="primary"><<</button>
+</div>
+
+
+<div class="contenedor">
+
+ 
+<h4 >No Seleccionados</h4> 
+
+    <ul>
+        @for(elemento of NoSeleccionados; track elemento.llave)
+        {
+            <li (click)="Seleccionar(elemento)">{{elemento.valor}}</li>
+        }
+    </ul>   
+
+<h4>Seleccionados</h4>
+
+<ul>
+        @for(elemento of Seleccionados; track elemento.llave)
+        {
+            <li (click)="DesSeleccionar(elemento)">{{elemento.valor}}</li>
+        }
+</ul>
+
+
+</div>

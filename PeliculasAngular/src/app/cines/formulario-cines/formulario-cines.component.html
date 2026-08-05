@@ -1,0 +1,23 @@
+
+<form (ngSubmit)="GuardarCambios()" [formGroup]="form">
+
+<div style="display: flex; flex-direction: column; gap: 1rem;">
+
+    <mat-form-field >
+        <mat-label>Nombre:</mat-label>
+        <input matInput [formControl]="form.controls.nombre" />
+        <mat-error>{{ObtenerErrorCampoNombre()}}</mat-error>
+    </mat-form-field>   
+
+    <h4>Seleccione la ubicación</h4>
+         <app-mapa (coordinadaSeleccionada)="coordenadaSeleccionada($event)"  [coordenadasiniciales]="coordenasIniciales"></app-mapa>
+
+</div>
+
+    <div class="contenedor-botones">
+           <button  mat-flat-button  type="submit" [disabled]="form.invalid">Guardar Cambios</button>
+           <a mat-stroked-button class="secondary" routerLink="/cines/indice-cines">Cancelar</a>
+      </div>
+
+</form>
+

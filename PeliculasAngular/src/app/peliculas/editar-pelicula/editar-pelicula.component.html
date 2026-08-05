@@ -1,0 +1,23 @@
+
+<h2>Editar Pelicula</h2>
+
+<app-mostrar-errores [Errores]="errores"></app-mostrar-errores>
+
+@if(pelicula)   
+{
+
+<app-formulario-peliculas
+(posteoFormulario)="GuardaraCambios($event)" 
+[modelo]="pelicula"
+[GenerosSeleccionados]="generosSeleccionados"
+[GenerosNoSeleccionados]="generosNoSeleccionados"
+[CinesSeleccionados]="cinesSeleccionados"
+[CinesNoSeleccionados]="cinesNoSeleccionados"
+[actoresYaSeleccionados]="actoresSeleccionados"
+></app-formulario-peliculas>
+
+}
+@else
+{   
+   <app-cargando-loading></app-cargando-loading>
+}

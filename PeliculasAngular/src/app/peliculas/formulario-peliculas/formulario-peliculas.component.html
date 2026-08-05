@@ -1,0 +1,70 @@
+ 
+<form (ngSubmit)="GuardarCambios()" [formGroup]="formulario">
+
+    <mat-form-field appearance="outline" >
+        <mat-label>Título:</mat-label>
+        <input matInput [formControl]="formulario.controls.titulo" />
+
+        @if(formulario.get('titulo')?.touched)
+        {
+        <mat-error>{{ObtenerErrorCampoTitulo()}}</mat-error>
+        }
+        
+    </mat-form-field>   
+
+    
+    <mat-form-field  appearance="outline">
+        <mat-label>Fecha de Lanzamiento:</mat-label>
+        <input matInput [matDatepicker] ="picker" [formControl]="formulario.controls.fechaLanzamiento" />
+        
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>    
+
+        @if(formulario.get('fechaLanzamiento')?.touched)
+        {
+        <mat-error>{{ObtenerErrorCampoFechaLanzamiento()}}</mat-error>
+        }
+    </mat-form-field>   
+     
+
+    <mat-form-field >
+
+        <mat-label>Trailer:</mat-label> 
+        <input matInput [formControl]="formulario.controls.trailer" />
+
+    </mat-form-field>   
+        
+<div>
+
+    <app-input-img [titulo]="titulo" 
+    [urlImagenActual]="modelo?.poster" (archivoSeleccionado)="archivoSeleccionado($event)" ></app-input-img>
+
+</div>
+
+<h4>Seleccione los Generos</h4>
+<div>
+    <app-selector-multiple [Seleccionados]="GenerosSeleccionados" [NoSeleccionados]="GenerosNoSeleccionados"   (cambio)="GenerosSeleccionados = $event.Seleccionados; GenerosNoSeleccionados = $event.NoSeleccionados"></app-selector-multiple>
+</div>
+
+<h4>Seleccione los Cines</h4>
+
+<div>
+    <app-selector-multiple [Seleccionados]="CinesSeleccionados" [NoSeleccionados]="CinesNoSeleccionados"   (cambio)="CinesSeleccionados = $event.Seleccionados; CinesNoSeleccionados = $event.NoSeleccionados"></app-selector-multiple>
+</div>
+
+
+<h4>Seleccione los actores.</h4>
+<div>
+
+   <app-autocomplete-actores [actoresSeleccionados]="actoresYaSeleccionados" (seleccionadosChange)="obtenActoresSeleccionados($event)"></app-autocomplete-actores>
+    
+</div>
+
+    <div class="contenedor-botones">
+           <button  type="submit" mat-flat-button [disabled]="formulario.invalid">Guardar Cambios</button>
+           <a mat-stroked-button class="secondary" routerLink="/">Cancelar</a>
+    </div>
+
+</form>
+
+

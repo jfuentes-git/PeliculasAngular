@@ -1,0 +1,70 @@
+services:
+
+  api:
+    container_name: peliculas-api
+
+    build:
+      context: ./PeliculasApi
+      dockerfile: PeliculasApi/Dockerfile
+
+    ports:
+      - "5000:8080"
+
+    volumes:
+      - peliculas_uploads:/app/wwwroot
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=PeliculasAPI;User Id=sa;Password=Proyectos1234!;TrustServerCertificate=True"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  angular:
+    container_name: peliculas-angular
+
+    build:
+      context: ./PeliculasAngular
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      - api
+
+  tests:
+    container_name: peliculas-api-tests
+
+    build:
+      context: ./PeliculasApi
+      dockerfile: PeliculasApiPruebas/Dockerfile.tests
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+
+    container_name: peliculas-sqlserver
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Proyectos1234!"
+
+    ports:
+      - "1433:1433"
+
+    volumes:
+      - peliculas_sql_data:/var/opt/mssql
+
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "Proyectos1234!" -C -Q "SELECT 1"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+
+volumes:
+
+  peliculas_sql_data:
+  
+  peliculas_uploads:

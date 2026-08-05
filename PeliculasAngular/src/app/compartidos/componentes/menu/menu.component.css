@@ -1,0 +1,24 @@
+mat-toolbar
+{
+    position: sticky !important;
+    position: -webkit-sticky !important;
+    top:0 !important;
+    z-index:2000 !important;
+}   
+
+
+app-autorizado-component
+{
+  display: flex !important;
+}
+
+.espacio
+{
+  flex: 1 1 auto;
+}
+
+.saludo
+{
+  font-size: 18px;
+  display: inline;
+}

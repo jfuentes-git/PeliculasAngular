@@ -1,0 +1,15 @@
+
+@if(Errores.length)
+{
+    @for(error of Errores; track $index)
+    {
+       <div class="errores">   
+            <ul>     
+                  @for(mensaje of error.errores; track mensaje)
+                  {
+                    <li>{{error.campo ? error.campo + ':' + mensaje : mensaje}}</li>
+                  }  
+            </ul>      
+       </div>
+    }
+}

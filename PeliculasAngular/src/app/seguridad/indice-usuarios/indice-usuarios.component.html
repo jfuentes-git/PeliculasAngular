@@ -1,0 +1,76 @@
+<h2>Usuarios</h2>
+
+<app-listado-generico [listado]="usuarios">
+
+
+ <ng-container  contenido>
+
+    <table mat-table [dataSource]="usuarios" class="mat-elevation-z8 indice-elementos" >
+        
+            <ng-container matColumnDef="email">
+                
+                <th mat-header-cell *matHeaderCellDef>Email</th>          
+                <td mat-cell *matCellDef="let elemento">
+
+                    {{elemento.email}}    
+
+                </td>
+
+            </ng-container>
+
+               <ng-container matColumnDef="acciones">
+
+               <th mat-header-cell *matHeaderCellDef>Acciones</th>   
+
+               <td mat-cell *matCellDef="let elemento">
+
+                
+               <button mat-flat-button class="primary"
+                [swal]="{
+                title: 'Hacer Admin',
+                text: `¿Deseas convertir el usuario ${elemento.email} en administrador?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Ok',
+                cancelButtonText: 'Cancel'}"
+                (confirm)="hacerAdmin(elemento.email)"
+                [disabled]="!(servicioSeguridad.logueado$ | async)"
+                >Hacer Administrador
+                </button>
+
+               <button mat-flat-button class="warn"
+                [swal]="{
+                title:  'Quitar Admin',
+                text:  `¿Deseas remover el rol de administrador al usuario ${elemento.email}?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Ok',
+                cancelButtonText: 'Cancel'}"
+                (confirm)="removerAdmin(elemento.email)"
+                [disabled]="!(servicioSeguridad.logueado$ | async)"
+                 >Quitar Administrador
+                </button>
+
+            </td>
+
+          </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="columnasAMostrar" ></tr>
+            <tr mat-row *matRowDef="let row; columns: columnasAMostrar"></tr>
+    </table>
+
+    <mat-paginator 
+                    [pageIndex]="Paginacion.Pagina - 1"
+                    showFirstLastButtons 
+                    [length]="cantidadTotalRegistros" 
+                    [pageSize]="Paginacion.RecorsPorPagina" 
+                    [pageSizeOptions]="[5, 10, 15,25]"
+                    (page)="actualizarPaginacion($event)" 
+    >
+
+    </mat-paginator>
+    
+
+    </ng-container>
+
+</app-listado-generico>
