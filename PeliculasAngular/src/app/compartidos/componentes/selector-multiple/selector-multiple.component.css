@@ -1,0 +1,45 @@
+.div-botones
+{
+
+    display: flex;  
+    margin-top:10px;
+    margin-left: 300px;  
+
+}
+
+.contenedor
+{
+    display:flex;
+    margin-top: 5px;
+}
+
+ul
+{
+   height: 156px;
+   overflow-y: auto;
+   list-style-type: none;
+   width: 170px;
+   padding: 0;
+   border-radius: 3px;
+   border:1px solid #ccc;   
+
+
+}
+
+ul li
+{
+   cursor:pointer;
+   border-bottom: 2px #eee solid;
+   padding: 5px 0px  5px 10px !important;
+   font-size: 14px;
+}
+
+h4{
+    margin-right: 10px !important;
+    margin-left:10px !important;
+}
+
+ul li:hover
+{
+   background-color: gray
+}

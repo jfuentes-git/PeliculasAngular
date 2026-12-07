@@ -1,0 +1,15 @@
+mat-chip-listbox
+{
+  display: inline-block;   
+}
+
+img{
+    margin-top: 0.5 rem;;
+}
+
+app-rating{
+
+  display: inline-flex;
+  margin-right: 1rem;
+
+}

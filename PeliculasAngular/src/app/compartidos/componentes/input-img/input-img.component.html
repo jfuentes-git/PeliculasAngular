@@ -1,0 +1,20 @@
+<h4>{{titulo}}</h4>
+
+<div>
+     <input type="file" hidden #cargadorArchivo  accept="image/*" (change)="cambio($event)"/>
+     <button type="button" (click)="cargadorArchivo.click()" mat-raised-button>Seleccionar Imagen</button>
+</div>
+
+<div>
+    
+       
+    @if(imagenBase64)
+    {
+        <img [src]="imagenBase64" width="180" height="250" />
+    }
+    @else if(getUrlImagenCompleta(urlImagenActual))
+    {
+       <img [src]="getUrlImagenCompleta(urlImagenActual)" width="180" height="250" />
+    }
+        
+</div>

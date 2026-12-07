@@ -1,0 +1,16 @@
+<h2>{{titulo}}</h2>
+
+  <app-mostrar-errores [Errores]="errores"></app-mostrar-errores>
+  
+  <!-- Renderizar un comoponente que recibimos como parámetro. -->
+
+  @if(cargando)
+  {
+    <app-cargando-loading></app-cargando-loading>
+  }
+
+
+  <ng-template #contenedorFormulario>
+    
+  </ng-template>
+

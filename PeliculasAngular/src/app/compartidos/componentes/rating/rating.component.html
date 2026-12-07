@@ -1,0 +1,13 @@
+<div class="estrellas">
+
+@for (item of MaximoRating; track $index)
+{
+    <mat-icon 
+    (mouseenter)="ManejarMouseEnter($index)"
+    (mouseleave)="ManejarMouseLeave()"
+    (click) = "ManejarClick()"
+    [ngClass]= "{iluminado: $index  < ratingSeleccionado}">
+    star</mat-icon>
+}
+
+</div>

@@ -1,0 +1,74 @@
+<mat-toolbar>
+  
+      <div>
+            <a routerLink="" mat-button>
+               <mat-icon >local_movies</mat-icon>Angular Peliculas
+            </a>
+      </div>
+
+      <div>
+            <a routerLink="/peliculas/filtrar" mat-button>
+                  <mat-icon>search</mat-icon> Buscar Peliculas
+           </a>
+      </div>
+
+       <app-autorizado-component rol="admin">  
+            <ng-container Autorizado>
+
+         <div>
+              <a routerLink="/peliculas/crear-pelicula" mat-button>
+                  <mat-icon>movie_edit</mat-icon> Peliculas
+             </a>
+         </div>
+
+         <div>
+              <a routerLink="/generos/indice-generos" mat-button>
+                  <mat-icon>movie</mat-icon> Generos
+              </a>
+         </div>
+
+
+          <div>
+              <a routerLink="/actores/indice-actores" mat-button>
+                  <mat-icon>recent_actors</mat-icon> Actores
+             </a>
+         </div>
+      
+         <div>
+              <a routerLink="/cines/indice-cines" mat-button>
+                  <mat-icon>4k</mat-icon> Cines
+             </a>
+         </div>
+
+
+           <div>
+              <a routerLink="/usuarios" mat-button>
+                  <mat-icon>manage_accounts</mat-icon> Usuarios
+             </a>
+         </div>
+
+
+      </ng-container>
+      </app-autorizado-component> 
+
+      <div class="espacio"> </div>  
+      
+      <app-autorizado-component style="display:inline"> 
+  
+        <ng-container Autorizado>
+         <div>
+                  <span class="saludo">Hola, {{seguridadService.obtenerCampoJWT("email")}}</span> 
+                  <a mat-matButton (click)="this.seguridadService.logout()" mat-button> LogOut </a>
+         </div>
+         </ng-container>
+
+        <ng-container noAutorizado>
+        <div>
+                <a  mat-matButton  routerLink="login" mat-button>Login</a>
+                <a  mat-matButton  routerLink="registrar" mat-button>Registarse</a>
+         </div>
+
+        </ng-container>
+      </app-autorizado-component>
+      
+</mat-toolbar>
